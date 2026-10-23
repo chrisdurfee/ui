@@ -29,9 +29,9 @@ export const DropdownButton = ({ toggleDropdown }) => (
  */
 export const ComboboxItem = (item, onSelect, state) => {
 	return Li({
-		class: 'flex flex-auto items-center cursor-pointer p-2 hover:bg-muted/50 rounded-sm',
+		class: 'flex flex-auto items-center cursor-pointer p-2 rounded-sm outline-none transition-colors duration-100 hover:bg-muted/50 focus-visible:bg-muted/50',
 		click: () => onSelect(item),
-		onState: [state, 'selectedValue', { 'bg-secondary': item.value }]
+		onState: [state, 'selectedValue', { 'font-medium': item.value }]
 	}, [
 		item.icon && Span({ class: 'mr-2 flex items-baseline' }, [ UniversalIcon({ size: 'xs' }, item.icon)]),
 		Span({ class: 'text-base font-normal' }, item.label),

@@ -13,8 +13,7 @@ const ListItem = Atom(({ index, click, state }, children) => (
 		class: `p-2 cursor-pointer hover:bg-muted/50`,
 		onState: [
 			[state, 'selectedIndex', {
-				'bg-accent': index,
-				'text-white': index
+				'bg-muted/50': index
 			}]
 		],
 		click: () => click(index)
