@@ -57,7 +57,28 @@ const getInitials = (name) =>
 		name = String(name);
 	}
 
-	return name.split(' ').map((n) => n.charAt(0)).join('').toUpperCase();
+	// strip anything that isn't a letter or number (e.g. "Quinn (AI)" => "Quinn AI")
+	const words = name
+		.split(/\s+/)
+		.map((word) => word.replace(/[^\p{L}\p{N}]/gu, ''))
+		.filter(Boolean);
+
+	if (words.length === 0)
+	{
+		return '';
+	}
+
+	// a single word: keep it if it's already initials (e.g. "JD"), else use its first letter
+	if (words.length === 1)
+	{
+		const word = words[0];
+		return (word.length <= 2 ? word : word.charAt(0)).toUpperCase();
+	}
+
+	// first and last word initials, capped at two characters
+	const first = words[0].charAt(0);
+	const last = words[words.length - 1].charAt(0);
+	return (first + last).toUpperCase();
 };
 
 /**
@@ -68,7 +89,7 @@ const getInitials = (name) =>
  */
 const checkFallbackLength = (fallbackText) =>
 {
-	if (!fallbackText || fallbackText.length < 2)
+	if (!fallbackText)
 	{
 		return fallbackText;
 	}
@@ -149,7 +170,7 @@ const getFontSizeClass = (size) => fontSizeMap[size] || fontSizeMap.default;
  */
 const AvatarFallback = (fallbackText, watcherFallback = null, size = 'md') =>
 {
-	const finalText = checkFallbackLength(String(fallbackText));
+	const finalText = checkFallbackLength(fallbackText ? String(fallbackText) : '');
 	const fontSizeClass = getFontSizeClass(size);
 
 	return Div({
